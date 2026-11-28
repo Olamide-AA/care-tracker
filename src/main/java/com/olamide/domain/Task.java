@@ -7,5 +7,6 @@ public class Task {
     private LocalDateTime duTime;
     private boolean anytime;
     private TaskStatus taskStatus;
+    private ExcuseReason excuseReason;
 
 }
