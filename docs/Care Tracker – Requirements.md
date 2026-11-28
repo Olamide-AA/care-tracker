@@ -193,6 +193,8 @@ CareSystem holds all staff, residents, and shifts and handles login. Overdue and
 
 **Shared residents.** Each Shift object is one caregiver's shift with their residents. The same resident can appear in several caregivers' shifts at once (for example, a two-person assist), and a nurse can add or remove residents at any time for flexibility. Tasks are shared: either assigned caregiver can log a task, it only needs logging once, and the log records who did it. A task still pending at the end of the shift window is marked Missed against every caregiver who had that resident.
 
+**New information.** Everything a caregiver must acknowledge is a **ResidentUpdate** with a type: a special instruction, a care profile change (for example, a diet change), or a new resident. Changing a care profile creates a ResidentUpdate automatically, so no change reaches the floor silently. "New information" is calculated, not stored: `Resident.newUpdatesFor(staff)` returns the updates that caregiver has not acknowledged yet.
+
 ## Out of scope (Won't have in version 1)
 
 These came up during elicitation but are separate systems on their own:
