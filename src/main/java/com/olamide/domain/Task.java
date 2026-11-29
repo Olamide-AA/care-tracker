@@ -20,22 +20,30 @@ public class Task {
     }
 
     private void complete(Staff staff, LocalDateTime currentTime) {
+        TaskStatus oldStatus = this.taskStatus;
         TaskStatus completed = TaskStatus.COMPLETED;
         this.taskStatus = completed;
+        TaskLogEntry entry = new TaskLogEntry(this.taskStatus, completed, currentTime, staff);
+        history.add(entry);
     }
 
     public void refuse(Staff staff, LocalDateTime currentTime, String note) {
+        TaskStatus oldStatus = this.taskStatus;
         TaskStatus refused = TaskStatus.REFUSED;
         this.taskStatus = refused;
+        TaskLogEntry entry = new TaskLogEntry(oldStatus, refused, currentTime, staff, note);
+        history.add(entry);
     }
 
     public void excuse(Staff staff, LocalDateTime currentTime, ExcuseReason excuseReason) {
+        TaskStatus oldStatus = this.taskStatus;
         TaskStatus excused = TaskStatus.EXCUSED;
         this.taskStatus = excused;
         this.excuseReason = excuseReason;
     }
 
     public void markMissed(LocalDateTime currentTime) {
+        TaskStatus oldStatus = this.taskStatus;
         TaskStatus missed = TaskStatus.MISSED;
         this.taskStatus = missed;
     }
