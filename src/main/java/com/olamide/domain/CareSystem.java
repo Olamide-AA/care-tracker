@@ -1,8 +1,16 @@
 package main.java.com.olamide.domain;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class CareSystem {
     private List<Staff> staffs;
     private List<Resident> residents;
+
+    public CareSystem() {
+        staffs = new ArrayList<>();
+        residents = new ArrayList<>();
+    }
 
     public Staff login(String username, String password) throws InvalidCredentialException {
         for (Staff staff : staffs) {
@@ -21,4 +29,29 @@ public class CareSystem {
     public void logout() {
 
     }
+
+    public void addStaff(Staff newStaff, Staff by) throws IllegalArgumentException, PermissionDeniedException {
+
+        if (by.hasRole(Role.NURSE)) {
+            Staff s;
+            for (Staff staff : staffs) {
+                if (staff.getUsername().equals(newStaff.getUsername())) {
+                    throw new IllegalArgumentException("Username exists");
+                }
+            }
+            staffs.add(newStaff);
+            return;
+        }
+        throw new PermissionDeniedException("Only a nurse can add staff ");
+    }
+
+@Override
+public String toString() {
+    StringBuilder sb = new StringBuilder();
+    for (Staff staff : staffs) {
+        sb.append(staff).append("\n");
+    }
+    return sb.toString();
+}
+
 }
