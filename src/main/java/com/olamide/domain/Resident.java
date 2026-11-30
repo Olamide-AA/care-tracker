@@ -20,14 +20,15 @@ public class Resident {
         tasks.add(task);
     }
 
-    public void addUpdate(UpdateType type, String text, Staff staff, LocalDateTime currentTime) {
+    public void addUpdate(UpdateType type, String text, Staff staff) {
+        LocalDateTime currentTime = LocalDateTime.now();
         ResidentUpdate update = new ResidentUpdate(type, text, staff, currentTime);
         updates.add(update);
     }
 
     public void recordFall(String note, Staff staff) {
-        // Create new Fall
-        // Add fall to falls
+        LocalDateTime currentTime = LocalDateTime.now();
+        Fall fall = new Fall(currentTime, note, staff);
     }
 
     public void logObservation(String text, Staff staff) {
