@@ -27,4 +27,10 @@ public class Staff {
         }
         return false;
     }
+
+    @Override
+    public String toString() {
+        return "Staff{name='" + name + "' username='" + username + "', role=" + role + "}";
+    }
+
 }
