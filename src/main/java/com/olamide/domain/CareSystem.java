@@ -1,4 +1,4 @@
-package main.java.com.olamide.domain;
+package com.olamide.domain;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,13 +45,13 @@ public class CareSystem {
         throw new PermissionDeniedException("Only a nurse can add staff ");
     }
 
-@Override
-public String toString() {
-    StringBuilder sb = new StringBuilder();
-    for (Staff staff : staffs) {
-        sb.append(staff).append("\n");
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (Staff staff : staffs) {
+            sb.append(staff).append("\n");
+        }
+        return sb.toString();
     }
-    return sb.toString();
-}
 
 }

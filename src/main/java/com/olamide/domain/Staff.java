@@ -1,4 +1,4 @@
-package main.java.com.olamide.domain;
+package com.olamide.domain;
 
 public class Staff {
     private String name;

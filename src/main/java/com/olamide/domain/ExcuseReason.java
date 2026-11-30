@@ -1,5 +1,5 @@
 
-package main.java.com.olamide.domain;
+package com.olamide.domain;
 
 public enum ExcuseReason {
     APPOINTMENT, HOSPITAL, OUT_OF_FACILITY

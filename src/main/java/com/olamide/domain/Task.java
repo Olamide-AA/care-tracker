@@ -1,4 +1,4 @@
-package main.java.com.olamide.domain;
+package com.olamide.domain;
 
 import java.time.LocalDateTime;
 import java.util.List;
