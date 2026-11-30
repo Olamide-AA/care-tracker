@@ -1,6 +1,7 @@
 package main.java.com.olamide.domain;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class Resident {
@@ -19,9 +20,9 @@ public class Resident {
         tasks.add(task);
     }
 
-    public void addUpdate(UpdateType type, String text, Staff staff) {
-        // Create new ResidentUpdate;
-        // Add update to updates
+    public void addUpdate(UpdateType type, String text, Staff staff, LocalDateTime currentTime) {
+        ResidentUpdate update = new ResidentUpdate(type, text, staff, currentTime);
+        updates.add(update);
     }
 
     public void recordFall(String note, Staff staff) {
