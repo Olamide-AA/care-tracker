@@ -8,8 +8,16 @@ public class CareSystem {
     private List<Resident> residents;
 
     public CareSystem() {
-        staffs = new ArrayList<>();
+        this.staffs = new ArrayList<>();
         residents = new ArrayList<>();
+    }
+
+    public CareSystem(List<Staff> startingStaffs) {
+        this();
+        for (Staff staff : startingStaffs) {
+            this.addAfterCheckingUsername(staff);
+        }
+
     }
 
     public Staff login(String username, String password) throws InvalidCredentialException {
@@ -33,7 +41,6 @@ public class CareSystem {
     public void addStaff(Staff newStaff, Staff by) throws IllegalArgumentException, PermissionDeniedException {
 
         if (by.hasRole(Role.NURSE)) {
-            Staff s;
             for (Staff staff : staffs) {
                 if (staff.getUsername().equals(newStaff.getUsername())) {
                     throw new IllegalArgumentException("Username exists");
@@ -43,6 +50,13 @@ public class CareSystem {
             return;
         }
         throw new PermissionDeniedException("Only a nurse can add staff ");
+    }
+
+    private void addAfterCheckingUsername(Staff staff) {
+        if (this.staffs.contains(staff)) {
+            return;
+        }
+        this.staffs.add(staff);
     }
 
     @Override
