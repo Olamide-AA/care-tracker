@@ -1,6 +1,8 @@
 package com.olamide.domain;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.ArrayList;
 
 public class ResidentUpdate {
     private UpdateType type;
@@ -14,7 +16,7 @@ public class ResidentUpdate {
         this.text = text;
         this.createdBy = createdBy;
         this.createdAt = createdAt;
-        this.acknowledgedby = new List();
+        this.acknowledgedby = new ArrayList<>();
     }
 
     public void acknnowledge(Staff staff) {
