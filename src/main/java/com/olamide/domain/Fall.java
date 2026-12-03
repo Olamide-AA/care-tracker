@@ -12,4 +12,9 @@ public class Fall {
         this.note = note;
         this.staff = staff;
     }
+
+    @Override
+    public String toString() {
+        return "Fall {time:" + this.time + " note:" + this.note + " staff:" + this.staff + "}";
+    }
 }
