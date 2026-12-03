@@ -7,16 +7,48 @@ public class CareSystem {
     private List<Staff> staffs;
     private List<Resident> residents;
 
-    public CareSystem() {
-        this.staffs = new ArrayList<>();
-        residents = new ArrayList<>();
-    }
-
     public CareSystem(List<Staff> startingStaffs) {
-        this();
+        this.staffs = new ArrayList<>();
+        this.residents = new ArrayList<>();
         for (Staff staff : startingStaffs) {
             this.addAfterCheckingUsername(staff);
         }
+
+    }
+
+    public void addStaff(Staff newStaff, Staff by)
+            throws IllegalArgumentException, PermissionDeniedException, NotLoggedInException {
+        if (by.isLoggedIn()) {
+            if (by.hasRole(Role.NURSE)) {
+                addAfterCheckingUsername(newStaff);
+                return;
+            }
+            throw new PermissionDeniedException("Only a nurse can add staff ");
+        }
+        throw new NotLoggedInException("Must be logged in to add new staff");
+
+    }
+
+    public void addResident(Resident newResident, Staff by)
+            throws IllegalArgumentException, PermissionDeniedException, NotLoggedInException {
+        if (by.isLoggedIn()) {
+            if (by.hasRole(Role.NURSE)) {
+                for (Resident resident : residents) {
+                    if (resident.getRoomNumber().equals(newResident.getRoomNumber())) {
+                        throw new IllegalArgumentException("Cannot add a resident to an occupied room");
+                    }
+                    if (resident.equals(newResident)) {
+                        throw new IllegalArgumentException(
+                                "Cannot add a resident with the same name and date of birth");
+
+                    }
+                }
+                residents.add(newResident);
+                return;
+            }
+            throw new PermissionDeniedException("Only a nurse can add new residents");
+        }
+        throw new NotLoggedInException("Must be logged in to add new resident");
 
     }
 
@@ -24,6 +56,7 @@ public class CareSystem {
         for (Staff staff : staffs) {
             if (staff.getUsername().equals(username)) {
                 if (staff.checkPassword(password)) {
+                    staff.login();
                     return staff;
                 }
 
@@ -38,23 +71,11 @@ public class CareSystem {
 
     }
 
-    public void addStaff(Staff newStaff, Staff by) throws IllegalArgumentException, PermissionDeniedException {
-
-        if (by.hasRole(Role.NURSE)) {
-            for (Staff staff : staffs) {
-                if (staff.getUsername().equals(newStaff.getUsername())) {
-                    throw new IllegalArgumentException("Username exists");
-                }
+    private void addAfterCheckingUsername(Staff staff) throws IllegalArgumentException {
+        for (Staff s : staffs) {
+            if (s.getUsername().equals(staff.getUsername())) {
+                throw new IllegalArgumentException("Staff with the same username exists");
             }
-            staffs.add(newStaff);
-            return;
-        }
-        throw new PermissionDeniedException("Only a nurse can add staff ");
-    }
-
-    private void addAfterCheckingUsername(Staff staff) {
-        if (this.staffs.contains(staff)) {
-            return;
         }
         this.staffs.add(staff);
     }
@@ -64,6 +85,10 @@ public class CareSystem {
         StringBuilder sb = new StringBuilder();
         for (Staff staff : staffs) {
             sb.append(staff).append("\n");
+        }
+
+        for (Resident resident : residents) {
+            sb.append(resident).append("\n");
         }
         return sb.toString();
     }
