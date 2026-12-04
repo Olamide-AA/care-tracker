@@ -40,8 +40,7 @@ public class Resident {
         return dueTasks;
     }
 
-    public List<Task> getOverdueTasks() {
-        LocalDateTime now = LocalDateTime.now();
+    public List<Task> getOverdueTasks(LocalDateTime now) {
         List<Task> overdueTasks = new ArrayList<>();
         for (Task task : this.tasks) {
             if (task.isOverdue(now)) {
@@ -59,15 +58,13 @@ public class Resident {
         tasks.add(task);
     }
 
-    public void addUpdate(UpdateType type, String text, Staff staff) {
-        LocalDateTime currentTime = LocalDateTime.now();
-        ResidentUpdate update = new ResidentUpdate(type, text, staff, currentTime);
+    public void addUpdate(UpdateType type, String text, Staff staff, LocalDateTime now) {
+        ResidentUpdate update = new ResidentUpdate(type, text, staff, now);
         updates.add(update);
     }
 
-    public void recordFall(String note, Staff staff) {
-        LocalDateTime currentTime = LocalDateTime.now();
-        Fall fall = new Fall(currentTime, note, staff);
+    public void recordFall(String note, Staff staff, LocalDateTime now) {
+        Fall fall = new Fall(now, note, staff);
         falls.add(fall);
     }
 
