@@ -30,4 +30,10 @@ public class ResidentUpdate {
         return false;
     }
 
+    @Override
+    public String toString() {
+        return "ResidentUpdate [type=" + type + ", text=" + text + ", createdBy=" + createdBy + ", createdAt="
+                + createdAt + ", acknowledgedby=" + acknowledgedby + "]";
+    }
+
 }
