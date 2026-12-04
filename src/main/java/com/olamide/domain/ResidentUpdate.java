@@ -19,11 +19,11 @@ public class ResidentUpdate {
         this.acknowledgedby = new ArrayList<>();
     }
 
-    public void acknnowledge(Staff staff) {
+    public void acknowledge(Staff staff) {
         acknowledgedby.add(staff);
     }
 
-    public boolean isAcknowleddgedBy(Staff staff) {
+    public boolean isAcknowledgedBy(Staff staff) {
         if (acknowledgedby.contains(staff)) {
             return true;
         }

@@ -76,10 +76,10 @@ public class Resident {
 
     }
 
-    public List<ResidentUpdate> newUpdateFor(Staff staff) {
+    public List<ResidentUpdate> newUpdatesFor(Staff staff) {
         List<ResidentUpdate> unacknowledgedUpdates = new ArrayList<>();
         for (ResidentUpdate update : updates) {
-            if (!update.isAcknowleddgedBy(staff)) {
+            if (!update.isAcknowledgedBy(staff)) {
                 unacknowledgedUpdates.add(update);
             }
         }
