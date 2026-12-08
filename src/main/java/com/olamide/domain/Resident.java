@@ -78,10 +78,10 @@ public class Resident {
         this.location = location;
     }
 
-    public void addTask(Task newTask, Staff staff)
+    public void addTask(Task newTask, Staff by)
             throws IllegalArgumentException, PermissionDeniedException, NotLoggedInException {
-        if (staff.isLoggedIn()) {
-            if (staff.hasRole(Role.NURSE)) {
+        if (by.isLoggedIn()) {
+            if (by.hasRole(Role.NURSE)) {
                 for (Task task : tasks) {
                     if (task.equals(newTask)) {
                         throw new IllegalArgumentException("This same task exists already");
@@ -96,28 +96,28 @@ public class Resident {
 
     }
 
-    public void addUpdate(UpdateType type, String text, Staff staff, LocalDateTime now) {
-        ResidentUpdate update = new ResidentUpdate(type, text, staff, now);
+    public void addUpdate(UpdateType type, String text, Staff by, LocalDateTime now) {
+        ResidentUpdate update = new ResidentUpdate(type, text, by, now);
         updates.add(update);
     }
 
-    public void recordFall(String note, Staff staff, LocalDateTime now) {
-        Fall fall = new Fall(now, note, staff);
+    public void recordFall(String note, Staff by, LocalDateTime now) {
+        Fall fall = new Fall(now, note, by);
         falls.add(fall);
     }
 
-    public void logObservation(String text, Staff staff) {
+    public void logObservation(String text, Staff by) {
 
     }
 
-    public void logRequest(String text, Staff staff) {
+    public void logRequest(String text, Staff by) {
 
     }
 
-    public List<ResidentUpdate> newUpdatesFor(Staff staff) {
+    public List<ResidentUpdate> newUpdatesFor(Staff by) {
         List<ResidentUpdate> unacknowledgedUpdates = new ArrayList<>();
         for (ResidentUpdate update : updates) {
-            if (!update.isAcknowledgedBy(staff)) {
+            if (!update.isAcknowledgedBy(by)) {
                 unacknowledgedUpdates.add(update);
             }
         }
