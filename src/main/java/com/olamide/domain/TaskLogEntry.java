@@ -10,26 +10,31 @@ public class TaskLogEntry {
     private String note;
     private ExcuseReason excuseReason;
 
-    public TaskLogEntry(TaskStatus oldStatus, TaskStatus newStatus, LocalDateTime currentTime, Staff staff) {
-        this(oldStatus, newStatus, currentTime, staff, null, null);
+    public TaskLogEntry(TaskStatus oldStatus, TaskStatus newStatus, LocalDateTime now, Staff staff) {
+        this(oldStatus, newStatus, now, staff, null, null);
     }
 
-    public TaskLogEntry(TaskStatus oldStatus, TaskStatus newStatus, LocalDateTime currentTime, Staff staff,
+    public TaskLogEntry(TaskStatus oldStatus, TaskStatus newStatus, LocalDateTime now, Staff staff,
             ExcuseReason reason) {
-        this.excuseReason = reason;
-        this(oldStatus, newStatus, currentTime, staff, null, reason);
+        this(oldStatus, newStatus, now, staff, null, reason);
 
     }
 
-    public TaskLogEntry(TaskStatus oldStatus, TaskStatus newStatus, LocalDateTime currentTime, Staff staff,
+    public TaskLogEntry(TaskStatus oldStatus, TaskStatus newStatus, LocalDateTime now, Staff staff,
             String note, ExcuseReason reason) {
         this.oldStatus = oldStatus;
         this.newStatus = newStatus;
-        this.time = currentTime;
+        this.time = now;
         this.staff = staff;
         this.note = note;
-        this.excuseReason = null;
+        this.excuseReason = reason;
 
+    }
+
+    @Override
+    public String toString() {
+        return "TaskLogEntry [oldStatus=" + oldStatus + ", newStatus=" + newStatus + ", time=" + time + ", staff="
+                + staff + ", note=" + note + ", excuseReason=" + excuseReason + "]";
     }
 
 }

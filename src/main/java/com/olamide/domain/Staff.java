@@ -38,11 +38,11 @@ public class Staff {
         return this.loggedIn;
     }
 
-    public void login() {
+    void login() {
         this.loggedIn = true;
     }
 
-    public void logout() {
+    void logout() {
         this.loggedIn = false;
     }
 

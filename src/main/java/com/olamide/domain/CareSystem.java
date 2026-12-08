@@ -45,7 +45,7 @@ public class CareSystem {
 
         for (Shift shift : shifts) {
             if (!(now.isBefore(shift.getStart())) && now.isBefore(shift.getEnd())
-                    && shift.getCaregiver().equals(staff) && staff.isLoggedIn()) {
+                    && shift.getCaregiver().equals(staff)) {
                 return shift;
             }
         }

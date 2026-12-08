@@ -40,22 +40,60 @@ public class Resident {
         return dueTasks;
     }
 
-    public List<Task> getOverdueTasks(LocalDateTime now) {
+    public List<Task> getOverdueTasks(LocalDateTime now, LocalDateTime start, LocalDateTime end) {
         List<Task> overdueTasks = new ArrayList<>();
         for (Task task : this.tasks) {
-            if (task.isOverdue(now)) {
+            if (task.isOverdue(now, start, end)) {
                 overdueTasks.add(task);
             }
         }
         return overdueTasks;
     }
 
+    public List<Task> getMissedTasks() {
+        List<Task> missedTasks = new ArrayList<>();
+        for (Task task : tasks) {
+            if (task.isMissed()) {
+                missedTasks.add(task);
+            }
+
+        }
+        return missedTasks;
+    }
+
+    public int returnDueTasksCount(LocalDateTime start, LocalDateTime end) {
+        List<Task> dueTask = this.getDueTasks(start, end);
+        return dueTask.size();
+    }
+
+    public int returnOverdueTasksCount(LocalDateTime now, LocalDateTime start, LocalDateTime end) {
+        return this.getOverdueTasks(now, start, end).size();
+    }
+
+    public int returnMissedTasksCount() {
+        return this.getMissedTasks().size();
+    }
+
     public void updateLocation(String location) {
         this.location = location;
     }
 
-    public void addTask(Task task, Staff staff) {
-        tasks.add(task);
+    public void addTask(Task newTask, Staff staff)
+            throws IllegalArgumentException, PermissionDeniedException, NotLoggedInException {
+        if (staff.isLoggedIn()) {
+            if (staff.hasRole(Role.NURSE)) {
+                for (Task task : tasks) {
+                    if (task.equals(newTask)) {
+                        throw new IllegalArgumentException("This same task exists already");
+                    }
+                }
+                tasks.add(newTask);
+                return;
+            }
+            throw new PermissionDeniedException("Only a nurse or medication aide can add tasks");
+        }
+        throw new NotLoggedInException("Must be logged in to add a task");
+
     }
 
     public void addUpdate(UpdateType type, String text, Staff staff, LocalDateTime now) {
@@ -119,7 +157,11 @@ public class Resident {
 
     @Override
     public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (Task task : tasks) {
+            sb.append(task).append("\n");
+        }
         return "Resident{name:'" + this.name + "' dob:'" + this.dob + "' room:'" + this.roomNumber + "' at:'"
-                + this.location + "'}";
+                + this.location + "'}\nTasks: Missed-" + "\n" + sb.toString();
     }
 }
