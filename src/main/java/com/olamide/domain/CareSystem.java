@@ -40,31 +40,46 @@ public class CareSystem {
         throw new IllegalArgumentException("Resident not found");
     }
 
-    public Shift getShift(LocalDateTime now, String username) throws IllegalArgumentException {
-        Staff staff = this.getStaff(username);
+    public Shift getShift(LocalDateTime now, String username, Staff by)
+            throws IllegalArgumentException, PermissionDeniedException, NotLoggedInException {
+        if (by.isLoggedIn()) {
+            Staff staff = this.getStaff(username);
 
-        for (Shift shift : shifts) {
-            if (!(now.isBefore(shift.getStart())) && now.isBefore(shift.getEnd())
-                    && shift.getCaregiver().equals(staff)) {
-                return shift;
+            if (by.equals(staff) || by.hasRole(Role.NURSE)) {
+
+                for (Shift shift : shifts) {
+                    if (!(now.isBefore(shift.getStart())) && now.isBefore(shift.getEnd())
+                            && shift.getCaregiver().equals(staff)) {
+                        return shift;
+                    }
+                }
+
+                throw new IllegalArgumentException("Shift not found");
             }
+            throw new PermissionDeniedException("You can only look up your own shift if you're not a nurse");
         }
-
-        throw new IllegalArgumentException("Shift not found");
+        throw new NotLoggedInException("Must be logged in to view shift");
     }
 
-    public Shift getShift(LocalDateTime start, LocalDateTime end, String username) throws IllegalArgumentException {
-
+    public Shift getShift(LocalDateTime start, LocalDateTime end, String username, Staff by)
+            throws IllegalArgumentException, PermissionDeniedException, NotLoggedInException {
         Staff staff = this.getStaff(username);
+        if (by.isLoggedIn()) {
+            if (by.equals(staff) || by.hasRole(Role.NURSE)) {
 
-        for (Shift shift : shifts) {
-            if (shift.getStart().equals(start) && shift.getEnd().equals(end)
-                    && shift.getCaregiver().equals(staff)) {
-                return shift;
+                for (Shift shift : shifts) {
+                    if (shift.getStart().equals(start) && shift.getEnd().equals(end)
+                            && shift.getCaregiver().equals(staff)) {
+                        return shift;
+                    }
+                }
+
+                throw new IllegalArgumentException("Shift not found");
             }
+            throw new PermissionDeniedException("You can only look up your own shift if you're not a nurse");
         }
+        throw new NotLoggedInException("Must be logged in to view shift");
 
-        throw new IllegalArgumentException("Shift not found");
     }
 
     public void addStaff(Staff newStaff, Staff by)
@@ -116,7 +131,7 @@ public class CareSystem {
             Staff by)
             throws PermissionDeniedException, NotLoggedInException, IllegalArgumentException {
         if (by.isLoggedIn()) {
-            Shift shift = this.getShift(start, end, staffUsername);
+            Shift shift = this.getShift(start, end, staffUsername, by);
             Resident resident = this.getResident(residentRoomNumber);
             shift.assignResident(resident, by);
             return;
@@ -143,8 +158,9 @@ public class CareSystem {
 
     }
 
-    public List<Resident> getAssignedResident(LocalDateTime now, String username) {
-        Shift shift = this.getShift(now, username);
+    public List<Resident> getAssignedResident(LocalDateTime now, String username, Staff by)
+            throws PermissionDeniedException, NotLoggedInException {
+        Shift shift = this.getShift(now, username, by);
         return shift.getAssignedResidents();
     }
 
