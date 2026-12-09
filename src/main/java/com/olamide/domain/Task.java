@@ -22,24 +22,31 @@ public class Task {
 
     public void complete(Staff staff, LocalDateTime now) throws IllegalStateException {
         TaskStatus oldStatus = this.taskStatus;
-        if (!(oldStatus.equals(TaskStatus.COMPLETED)) && this.canLog(now)) {
-            TaskStatus completed = TaskStatus.COMPLETED;
-            this.taskStatus = completed;
-            TaskLogEntry entry = new TaskLogEntry(oldStatus, completed, now, staff);
-            history.add(entry);
-            return;
+        if (!(oldStatus.equals(TaskStatus.COMPLETED))) {
+            if (this.canLog(now)) {
+                TaskStatus completed = TaskStatus.COMPLETED;
+                this.taskStatus = completed;
+                TaskLogEntry entry = new TaskLogEntry(oldStatus, completed, now, staff);
+                history.add(entry);
+                return;
+            }
+            throw new IllegalStateException("Cannot log a task until an hour before due time");
         }
         throw new IllegalStateException("Cannot change status of task to completed");
     }
 
     public void refuse(Staff staff, LocalDateTime now, String note) throws IllegalStateException {
         TaskStatus oldStatus = this.taskStatus;
-        if (oldStatus.equals(TaskStatus.PENDING) && this.canLog(now)) {
-            TaskStatus refused = TaskStatus.REFUSED;
-            this.taskStatus = refused;
-            TaskLogEntry entry = new TaskLogEntry(oldStatus, refused, now, staff, note, null);
-            history.add(entry);
-            return;
+        if (oldStatus.equals(TaskStatus.PENDING)) {
+            if (this.canLog(now)) {
+                TaskStatus refused = TaskStatus.REFUSED;
+                this.taskStatus = refused;
+                TaskLogEntry entry = new TaskLogEntry(oldStatus, refused, now, staff, note, null);
+                history.add(entry);
+                return;
+            }
+            throw new IllegalStateException("Cannot log a task until an hour before due time");
+
         }
         throw new IllegalStateException("Cannot change status of task to refused");
 
@@ -47,12 +54,16 @@ public class Task {
 
     public void excuse(Staff staff, LocalDateTime now, ExcuseReason excuseReason) throws IllegalStateException {
         TaskStatus oldStatus = this.taskStatus;
-        if (oldStatus.equals(TaskStatus.PENDING) && this.canLog(now)) {
-            TaskStatus excused = TaskStatus.EXCUSED;
-            this.taskStatus = excused;
-            TaskLogEntry entry = new TaskLogEntry(oldStatus, excused, now, staff, null, excuseReason);
-            history.add(entry);
-            return;
+        if (oldStatus.equals(TaskStatus.PENDING)) {
+            if (this.canLog(now)) {
+                TaskStatus excused = TaskStatus.EXCUSED;
+                this.taskStatus = excused;
+                TaskLogEntry entry = new TaskLogEntry(oldStatus, excused, now, staff, null, excuseReason);
+                history.add(entry);
+                return;
+            }
+            throw new IllegalStateException("Cannot log a task until an hour before due time");
+
         }
         throw new IllegalStateException("Cannot change status of task to excused");
 
@@ -88,6 +99,27 @@ public class Task {
             }
         }
 
+        return false;
+    }
+
+    public boolean isCompleted() {
+        if (this.taskStatus.equals(TaskStatus.COMPLETED)) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean isExcused() {
+        if (this.taskStatus.equals(TaskStatus.EXCUSED)) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean isRefused() {
+        if (this.taskStatus.equals(TaskStatus.REFUSED)) {
+            return true;
+        }
         return false;
     }
 
