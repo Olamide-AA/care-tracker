@@ -1,6 +1,7 @@
 package com.olamide.domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -48,6 +49,11 @@ public class TaskTest {
                 () -> task.refuse(staff, LocalDateTime.of(2026, 12, 8, 20, 59), "Resident stated 'tired'"));
     }
 
+    void canCompleteTaskExactlyOneHourBeforeDue() {
+        task.complete(staff, LocalDateTime.of(2026, 12, 8, 21, 0));
+        assertTrue(task.isCompleted());
+    }
+
     @Test
     void completeChangesStatustoCompleted() {
         task.complete(staff, LocalDateTime.of(2026, 12, 8, 22, 0));
@@ -67,6 +73,33 @@ public class TaskTest {
     }
 
     @Test
+    void markMissedChangesStatusToMissed() {
+        task.markMissed(staff, LocalDateTime.of(2026, 12, 9, 6, 0));
+        assertTrue(task.isMissed());
+    }
+
+    @Test
+    void canCompleteExcusedTask() {
+        task.excuse(staff, LocalDateTime.of(2026, 12, 8, 21, 00), ExcuseReason.OUT_OF_FACILITY);
+        task.complete(staff, LocalDateTime.of(2026, 12, 8, 22, 0));
+        assertTrue(task.isCompleted());
+    }
+
+    @Test
+    void canCompleteRefusedTask() {
+        task.refuse(staff, LocalDateTime.of(2026, 12, 8, 22, 0), "Resident stated 'tired'");
+        task.complete(staff, LocalDateTime.of(2026, 12, 8, 22, 30));
+        assertTrue(task.isCompleted());
+    }
+
+    @Test
+    void canCompleteMissedTask() {
+        task.markMissed(staff, LocalDateTime.of(2026, 12, 9, 6, 0));
+        task.complete(staff, LocalDateTime.of(2026, 12, 9, 8, 0));
+        assertTrue(task.isCompleted());
+    }
+
+    @Test
     void cannotCompleteTaskTwice() {
         task.complete(staff, LocalDateTime.of(2026, 12, 8, 22, 0));
         assertThrows(IllegalStateException.class, () -> task.complete(staff, LocalDateTime.of(2026, 12, 8, 22, 0)));
@@ -77,7 +110,6 @@ public class TaskTest {
         task.complete(staff, LocalDateTime.of(2026, 12, 8, 22, 0));
         assertThrows(IllegalStateException.class,
                 () -> task.refuse(staff, LocalDateTime.of(2026, 12, 8, 22, 0), "refused"));
-
     }
 
     @Test
@@ -88,6 +120,13 @@ public class TaskTest {
     }
 
     @Test
+    void cannotMarkCompletedTaskMissed() {
+        task.complete(staff, LocalDateTime.of(2026, 12, 8, 22, 0));
+        assertThrows(IllegalStateException.class,
+                () -> task.markMissed(staff, LocalDateTime.of(2026, 12, 9, 6, 0)));
+    }
+
+    @Test
     void cannotExcuseRefusedTask() {
         task.refuse(staff, LocalDateTime.of(2026, 12, 8, 22, 0), "Resident stated 'tired'");
         assertThrows(IllegalStateException.class,
@@ -95,18 +134,17 @@ public class TaskTest {
     }
 
     @Test
+    void cannotMarkRefusedTaskMissed() {
+        task.refuse(staff, LocalDateTime.of(2026, 12, 8, 22, 0), "Resident stated 'tired'");
+        assertThrows(IllegalStateException.class,
+                () -> task.markMissed(staff, LocalDateTime.of(2026, 12, 9, 6, 0)));
+    }
+
+    @Test
     void cannotRefuseExcusedTask() {
         task.excuse(staff, LocalDateTime.of(2026, 12, 8, 21, 00), ExcuseReason.OUT_OF_FACILITY);
         assertThrows(IllegalStateException.class,
                 () -> task.refuse(staff, LocalDateTime.of(2026, 12, 8, 22, 0), "Resident stated 'tired'"));
-    }
-
-    @Test
-    void canCompleteExcusedTask() {
-        task.excuse(staff, LocalDateTime.of(2026, 12, 8, 21, 00), ExcuseReason.OUT_OF_FACILITY);
-        task.complete(staff, LocalDateTime.of(2026, 12, 8, 22, 0));
-        assertTrue(task.isCompleted());
-
     }
 
     @Test
@@ -122,5 +160,20 @@ public class TaskTest {
     @Test
     void taskIsOverdueAtRightTime() {
         assertEquals(true, task.isOverdue(LocalDateTime.of(2026, 12, 8, 22, 1), shift.getStart(), shift.getEnd()));
+    }
+
+    @Test
+    void taskIsDueExactlyAtDueTime() {
+        assertTrue(task.isDue(LocalDateTime.of(2026, 12, 8, 22, 0), shift.getEnd()));
+    }
+
+    @Test
+    void taskIsNotOverdueExactlyAtDueTime() {
+        assertFalse(task.isOverdue(LocalDateTime.of(2026, 12, 8, 22, 0), shift.getStart(), shift.getEnd()));
+    }
+
+    @Test
+    void taskIsNotOverdueForShiftItDoesNotBelongTo() {
+        assertFalse(task.isOverdue(LocalDateTime.of(2026, 12, 8, 23, 0), shift2.getStart(), shift2.getEnd()));
     }
 }
