@@ -47,7 +47,7 @@ public class App {
                     "100", admin);
 
             system.login("caregiver1", "caregiver00");
-            Shift s = system.getShift(returnTime("2026-12-03T16:00:00"), "caregiver1");
+            Shift s = system.getShift(returnTime("2026-12-03T16:00:00"), "caregiver1", admin);
             System.out.println(s);
             System.out.println(s.getResidentsTaskCount(returnTime("2026-12-03T16:00:00")));
 
