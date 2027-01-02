@@ -96,8 +96,7 @@ public class Resident {
 
     }
 
-    public void addUpdate(UpdateType type, String text, Staff by, LocalDateTime now) {
-        ResidentUpdate update = new ResidentUpdate(type, text, by, now);
+    public void addUpdate(ResidentUpdate update) {
         updates.add(update);
     }
 
@@ -114,10 +113,10 @@ public class Resident {
 
     }
 
-    public List<ResidentUpdate> newUpdatesFor(Staff by) {
+    public List<ResidentUpdate> newUpdatesFor(Staff staff) {
         List<ResidentUpdate> unacknowledgedUpdates = new ArrayList<>();
         for (ResidentUpdate update : updates) {
-            if (!update.isAcknowledgedBy(by)) {
+            if (!update.isAcknowledgedBy(staff)) {
                 unacknowledgedUpdates.add(update);
             }
         }
@@ -157,11 +156,8 @@ public class Resident {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        for (Task task : tasks) {
-            sb.append(task).append("\n");
-        }
+
         return "Resident{name:'" + this.name + "' dob:'" + this.dob + "' room:'" + this.roomNumber + "' at:'"
-                + this.location + "'}\nTasks: Missed-" + "\n" + sb.toString();
+                + this.location + "'}\n";
     }
 }

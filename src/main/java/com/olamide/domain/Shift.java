@@ -140,7 +140,7 @@ public class Shift {
             sb.append(resident).append("\n");
         }
 
-        return "Shift:" + this.start + " - " + this.end + "\n Caregiver: " + caregiver.getName()
-                + "\n Assigned Residents \n" + sb.toString();
+        return "Shift:" + this.start + " - " + this.end + "\n\n Caregiver: " + caregiver.getName()
+                + "\n\n Assigned Residents \n" + sb.toString();
     }
 }

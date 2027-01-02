@@ -154,8 +154,8 @@ public class CareSystem {
 
     }
 
-    public void logout() {
-
+    public void logout(Staff staff) {
+        staff.logout();
     }
 
     public List<Resident> getAssignedResident(LocalDateTime now, String username, Staff by)
